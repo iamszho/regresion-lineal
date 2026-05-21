@@ -72,38 +72,3 @@ docker run -it regresion-lineal
 ```
 
 > `-it` es obligatorio: `-i` mantiene stdin abierto, `-t` asigna un terminal. Sin estas flags el programa no recibe input.
-
----
-
-## Probar rápido (sin interacción)
-
-Insertar un registro y salir:
-```bash
-printf "1\n5\n15\n0\n" | ./regresion_lineal
-```
-
-Ver registros y salir:
-```bash
-printf "3\n0\n" | ./regresion_lineal
-```
-
-Calcular proyección con X=25 y salir:
-```bash
-printf "2\n25\n0\n" | ./regresion_lineal
-```
-
----
-
-## Base de datos
-
-Usa PostgreSQL en [Neon.tech](https://neon.tech). La cadena de conexión está en `regresion_lineal.cpp`:
-
-```cpp
-const string CONN_STR = "postgresql://...";
-```
-
-La tabla se crea automáticamente al primer inicio:
-
-```sql
-CREATE TABLE IF NOT EXISTS registros (x DOUBLE PRECISION, y DOUBLE PRECISION);
-```
